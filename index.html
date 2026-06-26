@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL ALAMIA AUTO</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: white;
+    cursor: none;
+}
+
+.gold {
+    color: #d4af37;
+}
+
+.gold-bg {
+    background: #d4af37;
+}
+
+header {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <h1 class="gold">AL ALAMIA</h1>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+
+<!-- HEADER -->
+<header>
+
+<video autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-black-luxury-car-5192/1080p.mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="content">
+    <h1 style="font-size:60px;">
+        AL ALAMIA <span class="gold">AUTO</span>
+    </h1>
+
+    <p class="gold">LUXURY EXPERIENCE</p>
+
+    <button class="gold-bg" style="padding:10px 20px;border:none;">
+        Explore
+    </button>
+</div>
+
+</header>
+
+<!-- SECTION -->
+<section class="fade-up" style="padding:100px;text-align:center;">
+    <h2 class="gold">Premium Auto Parts</h2>
+    <p>High quality luxury automotive solutions.</p>
+</section>
+
+<script>
+
+// LOADER
+window.onload = () => {
+    document.getElementById("loader").style.display = "none";
+};
+
+// CURSOR
+const cursor = document.querySelector('.cursor');
+document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+});
+
+// ANIMATION
+const elements = document.querySelectorAll('.fade-up');
+window.addEventListener('scroll', () => {
+    elements.forEach(el => {
+        if(el.getBoundingClientRect().top < window.innerHeight - 100){
+            el.classList.add('show');
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>
